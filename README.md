@@ -40,13 +40,16 @@ pixi run reproduce
 `pixi run reproduce`:
 
 1. installs the exact software versions in `pixi.lock`;
-2. downloads the raw data from ENA and NCBI (`pixi run download`) and checks
+2. downloads the raw data from NCBI (`pixi run download`: the sequencing runs
+   as `.sra` files from the NCBI SRA, the assembly from the NCBI genomes FTP) and checks
    it against the providers' md5 and our sha256 (`metadata/`);
-3. runs the Snakemake workflow (`pixi run run-snakemake`, 4 cores; settings in
+3. converts the runs to gzipped FASTQ with `fasterq-dump`
+   (`pixi run sra-to-fastq`, Pixi environment `sra`);
+4. runs the Snakemake workflow (`pixi run run-snakemake`, 4 cores; settings in
    `config/config.yaml`);
-4. compares the main results with `metadata/expected_results.tsv`
+5. compares the main results with `metadata/expected_results.tsv`
    (`pixi run check-results`);
-5. renders the report `reports/amr-report.html` (`pixi run report`).
+6. renders the report `reports/amr-report.html` (`pixi run report`).
 
 The *Reproduce* GitHub Action runs the same command from a clean clone on
 every push. `pixi task list` shows every task.
@@ -56,7 +59,7 @@ every push. `pixi task list` shows every task.
 Any recent computer with 4 cores and 8 GB of memory. Measured on 2026-11-27
 on a cloud VM (2 cores of an Intel Xeon at 2.1 GHz, 7 GB of memory, Linux):
 the workflow took 26 minutes, SPAdes used at most 2.4 GB of memory. Disk:
-8 GB for the software environments (`.pixi/`), 222 MB for the raw data, 270 MB
+8 GB for the software environments (`.pixi/`), 180 MB for the raw data, 230 MB for the FASTQ files, 270 MB
 for the results. Most of the time goes to SPAdes (about 8 minutes per isolate
 on 2 cores).
 
@@ -81,9 +84,9 @@ with it (gene lists must match exactly, assembly length within 2 %).
 
 | Sample | Data | Source |
 |--------|------|--------|
-| MRSA_K18-4-29 | ENA run DRR236068 (Illumina MiSeq, paired) | BioProject PRJDB10125 |
-| MRSA_K18-4-413 | ENA run DRR236029 (Illumina MiSeq, paired) | BioProject PRJDB10125 |
-| MSSA_Dublin | ENA run SRR20394268 (Illumina MiSeq, paired) | BioProject PRJNA818983 |
+| MRSA_K18-4-29 | SRA run DRR236068 (Illumina MiSeq, paired) | BioProject PRJDB10125 |
+| MRSA_K18-4-413 | SRA run DRR236029 (Illumina MiSeq, paired) | BioProject PRJDB10125 |
+| MSSA_Dublin | SRA run SRR20394268 (Illumina MiSeq, paired) | BioProject PRJNA818983 |
 | USA300_FPR3757 | NCBI assembly GCF_000013465.1 | BioProject PRJNA16313 |
 
 Download links, provider checksums and our checksums are in `metadata/`; the
@@ -92,7 +95,9 @@ data is not stored in this repository. Sample information is in
 
 **Data availability.** All data are publicly available from the
 International Nucleotide Sequence Database Collaboration (ENA, NCBI, DDBJ)
-under the accessions above. INSDC places no restrictions on their use or
+under the accessions above. The runs are downloaded from the NCBI SRA (its
+AWS Open Data copy), because ENA's file server is blocked on some networks;
+their reads and base qualities are identical to the ENA FASTQ files. INSDC places no restrictions on their use or
 redistribution; please cite the original submitters. All results can be
 regenerated from them with `pixi run reproduce`.
 

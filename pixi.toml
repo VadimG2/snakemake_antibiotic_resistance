@@ -35,9 +35,19 @@ abricate = "1.4.*"
 setuptools = "<81"
 
 [feature.pipeline.tasks]
-run-snakemake = { cmd = "snakemake --cores 4", depends-on = ["download"], description = "Run the pipeline with Snakemake" }
+run-snakemake = { cmd = "snakemake --cores 4", depends-on = ["sra-to-fastq"], description = "Run the pipeline with Snakemake" }
 lint = { cmd = "snakefmt --check workflow/Snakefile", description = "Check the Snakefile style" }
 check-results = { cmd = "python scripts/check_results.py", depends-on = ["run-snakemake"], description = "Compare the main results with metadata/expected_results.tsv" }
 
+[feature.sra]
+platforms = ["linux-64", "osx-64"]
+
+[feature.sra.dependencies]
+sra-tools = ">=3.4,<3.5"
+
+[feature.sra.tasks]
+sra-to-fastq = { cmd = "python scripts/sra_to_fastq.py", depends-on = ["download"], description = "Convert the SRA runs to gzipped FASTQ in data/processed/fastq/" }
+
 [environments]
 pipeline = ["pipeline"]
+sra = ["sra"]

@@ -6,8 +6,9 @@ script named below) and committed.
 ## sources.tsv
 
 Where each raw file comes from. Columns: `name`; `url` (download link);
-`md5` (checksum published by the provider: the ENA file report `fastq_md5`
-for reads, NCBI's `md5checksums.txt` for the assembly; copied 2026-11-27);
+`md5` (checksum published by the provider: the NCBI SRA locator
+(`locate.ncbi.nlm.nih.gov/sdl/2/retrieve`) for the `.sra` runs, copied
+2026-12-07; NCBI's `md5checksums.txt` for the assembly, copied 2026-11-27);
 `unpack` (`none` = keep the file as is); `dest` (where it goes in the project).
 
 ## checksums.sha256
@@ -27,8 +28,8 @@ One row per isolate (the sample sheet of the workflow).
 | country | Country of isolation |
 | study | ENA/NCBI BioProject |
 | biosample | BioSample accession |
-| run_or_assembly | ENA run accession, or NCBI assembly accession |
-| fastq_1, fastq_2 | Read files, relative to the project folder (empty for an assembly) |
+| run_or_assembly | INSDC run accession (SRA/ENA/DDBJ), or NCBI assembly accession |
+| fastq_1, fastq_2 | FASTQ files made from the run by `scripts/sra_to_fastq.py` (empty for an assembly) |
 | assembly | Assembly file (empty for samples with reads) |
 
 Phenotypes come from the BioSample titles: "Clinical isolate of Methicillin

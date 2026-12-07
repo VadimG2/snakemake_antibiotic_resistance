@@ -7,8 +7,8 @@ Wilson et al. (2017).
 
 | Folder | What goes in it | Rule |
 |--------|-----------------|------|
-| `data/raw/` | Reads (ENA) and assembly (NCBI), downloaded by `scripts/download_data.py` | Read-only, not committed |
-| `data/processed/` | Data derived from raw data (decompressed assembly) | Rebuilt by the workflow |
+| `data/raw/` | Runs (`.sra`, NCBI SRA) and assembly (NCBI), downloaded by `scripts/download_data.py` | Read-only, not committed |
+| `data/processed/` | FASTQ files made from the runs, decompressed assembly | Rebuilt by `pixi run reproduce` |
 | `metadata/` | Sample sheet, data sources, checksums, expected results | Committed |
 | `config/` | Workflow settings (`config.yaml`) | Committed |
 | `workflow/` | `Snakefile` | Committed |

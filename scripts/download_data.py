@@ -2,7 +2,7 @@
 
 Reads   metadata/sources.tsv        where each file comes from, provider md5
 Checks  metadata/checksums.sha256   sha256 of every raw file we keep
-Writes  data/raw/fastq/*.fastq.gz (ENA) and data/raw/assemblies/*.fna.gz
+Writes  data/raw/sra/*.sra (NCBI SRA) and data/raw/assemblies/*.fna.gz
         (NCBI), then makes them read-only (raw data is never edited).
 
 Run it again at any time: files that are already present and correct are

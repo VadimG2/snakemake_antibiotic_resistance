@@ -38,3 +38,12 @@
   (resistance, broader), VFDB (virulence). mecA is called from NCBI AMRFinder.
 - 2026-11-27: settings moved from `params.json` (partly ignored by the old
   Snakefile) to `config/config.yaml`; results go to `results/`.
+- 2026-12-07: ENA's file server (`ftp.sra.ebi.ac.uk`) is blocked on the
+  university network, so the runs are now downloaded as `.sra` files from the
+  NCBI SRA (AWS Open Data copy, provider md5 from the NCBI SRA locator) and
+  converted to FASTQ with `fasterq-dump`. Reads and base qualities are
+  identical to the ENA FASTQ files (checked for all six files); only read
+  names differ, so the results do not change. The NCBI-hosted "lite" SRA
+  files were not used: their base qualities are simplified. `sra-tools`
+  cannot share an environment with Prokka (zlib versions), so it has its own
+  Pixi environment, `sra`.
